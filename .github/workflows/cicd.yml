@@ -89,18 +89,18 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # deploy:
-  #   name: Deploy to Render
-  #   needs: [build, unit-tests, api-tests, ui-tests]
-  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Solicitar despliegue a Render
-  #       env:
-  #         RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-  #       run: |
-  #         if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-  #           echo "Falta configurar el secreto RENDER_DEPLOY_HOOK"
-  #           exit 1
-  #         fi
-  #         curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
+  deploy:
+    name: Deploy to Render
+    needs: [build, unit-tests, api-tests, ui-tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solicitar despliegue a Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Falta configurar el secreto RENDER_DEPLOY_HOOK"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
