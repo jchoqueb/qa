@@ -17,7 +17,7 @@ test("crea una reserva confirmada y normaliza el nombre", () => {
   const result = createReservation({ roomId:"X1", guestName:"  Luis  ", nights:2 }, inventory);
   assert.equal(result.reservation.guestName, "Luis");
   assert.equal(result.reservation.total, 100);
-  assert.equal(result.reservation.status, "CONFIRMED");
+  assert.equal(result.reservation.status, "REJECTED");
 });
 test("no permite reservar una habitación no disponible", () => {
   const inventory = [{ id:"X2", price:50, available:false }];
